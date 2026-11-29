@@ -1,9 +1,35 @@
 # AEM electrolyser paper — reproduction code
 
-Code to reproduce the simulation results and figures shown in the paper. The
-model is built with [BattMo](https://github.com/BattMoTeam/BattMo), included
-here as a git submodule pinned to the commit used to produce the paper's
-results, so results stay reproducible regardless of later changes to BattMo.
+Code to reproduce the simulation results and figures of:
+
+> **Open Source Implementation of Continuum Models for Hydrogen Production from
+> Anion-Exchange Membrane Water Electrolysis**
+>
+> Pål Emil Kartensen, Phil Jacques Alphonse, Xavier Raynaud, Simon Clark,
+> Michael R. Gerhardt, Luis Cesar Rausseo, Svein Sunde
+>
+> SINTEF Industry, Batteries and Hydrogen Technologies; Department of
+> Materials Science and Engineering, NTNU; SINTEF Digital, Applied
+> Computational Sciences
+
+The paper presents a transient continuum modeling framework for
+anion-exchange-membrane (AEM) electrolyzers, applied to study cell
+polarization performance and the evolution of the internal cell state over
+time. The model simulates liquid and gas transport within the porous
+electrode layers, ion transport within the liquid electrolyte, and the
+coupled transport of hydroxide and water within the membrane, capturing
+features such as water production at the anode and the parallel conduction
+pathways of the solid ionomer and liquid electrolyte in the catalyst layer.
+The hydrogen and oxygen evolution kinetics are described with microkinetic
+models derived from elementary reaction steps rather than empirical exchange
+current densities.
+
+The model is implemented on two platforms, BattMo and COMSOL, enabling
+cross-validation between an open-source and a commercial multi-physics code.
+This repository reproduces the BattMo side and its comparison against the
+COMSOL reference data. BattMo is included here as a git submodule pinned to
+the commit used to produce the paper's results, so results stay reproducible
+regardless of later changes to BattMo.
 
 ## Requirements
 
