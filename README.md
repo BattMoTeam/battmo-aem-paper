@@ -38,6 +38,15 @@ regardless of later changes to BattMo.
 
 ## Getting the code
 
+### Option A: download the zip
+
+The latest release is available on this repository's GitHub Releases page as
+a **zip file**, `aem-paper-repro.zip`, which already includes BattMo and all
+of its dependencies (MRST, agmg, UPR). Download it and unzip it in the
+directory of your choice — no git required.
+
+### Option B: clone with git
+
 ```
 git clone --recursive <this-repo-url>
 ```
