@@ -14,24 +14,22 @@ repoRoot = fileparts(mfilename('fullpath'));
 %% Set up the BattMo path
 %
 % BattMo (and its own MRST/agmg/upr dependencies) is vendored as a git
-% submodule, pinned to the commit that produced the paper's results.
+% submodule, pinned to the commit used for the paper's results.
 
 run(fullfile(repoRoot, 'BattMo', 'startupBattMo.m'));
 
 %%
-% The override directory is added last so that its no-op
-% setPaperEnvironmentVariables.m shadows BattMo's own copy, which hardcodes a
-% path specific to one developer's checkout. The environment variables below
-% are what the simulation and plotting scripts actually use.
+% The paper-specific simulation, export, and plotting code lives in this repo
+% (src/), not in BattMo.
 
-addpath(fullfile(repoRoot, 'overrides'));
+addpath(genpath(fullfile(repoRoot, 'src')));
 
 %% Point the paper scripts at this repo
 %
-% PAPER_DIR is where the generated parameter tables and comparison figures
-% land; PAPER_BATTMO_RESULTS_DIR is where the BattMo CSV exports land;
-% PAPER_COMSOL_RESULTS_DIR is the COMSOL reference data shipped with this
-% repo.
+% PAPER_DIR is where the simulation states, generated parameter tables, and
+% comparison figures land; PAPER_BATTMO_RESULTS_DIR is where the BattMo CSV
+% exports land; PAPER_COMSOL_RESULTS_DIR is the COMSOL reference data shipped
+% with this repo.
 
 outputdir = fullfile(repoRoot, 'output');
 if ~exist(outputdir, 'dir')
@@ -49,10 +47,9 @@ end
 %% Run the simulation
 %
 % Produces the polarization curve and pH-distribution figures, saves the
-% states to BattMo/Electrolyser/Paper/output, and writes the parameter tables
-% to PAPER_DIR.
+% states to PAPER_DIR/states, and writes the parameter tables to PAPER_DIR.
 
-run(fullfile(repoRoot, 'BattMo', 'Electrolyser', 'Paper', 'runSimulation.m'));
+run(fullfile(repoRoot, 'src', 'runSimulation.m'));
 
 %% Export the comparison CSVs and regenerate the comparison figures
 %
@@ -60,10 +57,10 @@ run(fullfile(repoRoot, 'BattMo', 'Electrolyser', 'Paper', 'runSimulation.m'));
 % PAPER_BATTMO_RESULTS_DIR, and plots each field against the COMSOL reference
 % data, saving the figures to PAPER_DIR/figs_comparison.
 
-run(fullfile(repoRoot, 'BattMo', 'Electrolyser', 'Paper', 'plotting', 'runSaveScripts.m'));
+run(fullfile(repoRoot, 'src', 'plotting', 'runSaveScripts.m'));
 
 %% Plot the volume fractions of the model components
 
-run(fullfile(repoRoot, 'BattMo', 'Electrolyser', 'Paper', 'plotting', 'plotElectrolyserVolumeFractions.m'));
+run(fullfile(repoRoot, 'src', 'plotting', 'plotElectrolyserVolumeFractions.m'));
 
 fprintf('\nDone. Figures written to %s\n', fullfile(outputdir, 'figs_comparison'));
