@@ -1,0 +1,4 @@
+[submodule "BattMo"]
+	path = BattMo
+	url = https://github.com/BattMoTeam/BattMo.git
+	branch = aempaper
