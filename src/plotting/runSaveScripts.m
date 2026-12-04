@@ -1,21 +1,7 @@
-outputdir = fullfile(getenv('PAPER_DIR'), 'states');
-files = dir(fullfile(outputdir, '*.mat'));
-[~, idx] = max([files.datenum]);
-filename = fullfile(files(idx).folder, files(idx).name);
-load(filename);
+function runSaveScripts(outputdir)
 
-sc = SaveScripts(states, simsetup);
-sc.dosave = true;
-sc.saveAll();
-
-doplot = true;
-
-if doplot
-    cps = CsvPlotScripts();
-
-    close all
-    cps.dosave = true;
-    cps.battmocsvdir = sc.savedir;
-    cps.plotTimeFunc(9);
-    cps.plotAll()
+    sc = SaveScripts(states, simsetup);
+    sc.savedir = outputdir;
+    sc.saveAll();
+    
 end

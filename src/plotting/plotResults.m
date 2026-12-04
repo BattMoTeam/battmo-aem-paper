@@ -41,6 +41,8 @@ function plotResults(model, states)
 
     plotVoltage(states);
 
+    plotElectrolyserVolumeFractions()
+
 end
 
 function setupDefaultPlotOptions()

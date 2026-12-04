@@ -24,7 +24,7 @@ classdef SaveScripts < handle
         I
 
         dosave = true;
-        savedir = getenv('PAPER_BATTMO_RESULTS_DIR');
+        savedir
         
     end
 
