@@ -25,5 +25,6 @@ if ~exist(outputdir, 'dir')
     mkdir(outputdir);
 end
 
-runSaveScripts(outputdir)
+% The variables `states` and `simsetup` haven been generated in `runSimulation` above.
+runSaveScripts(outputdir, states, simsetup)
 
