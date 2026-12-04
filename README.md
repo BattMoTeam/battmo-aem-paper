@@ -33,7 +33,7 @@ regardless of later changes to BattMo.
 
 ## Requirements
 
-- Standard MATLAB, without any extra packages
+Standard [MATLAB](https://www.mathworks.com/products/matlab.html), without any extra packages
 
 ## Getting the code
 
@@ -41,13 +41,13 @@ regardless of later changes to BattMo.
 The code for the paper is directly available [here](https://github.com/BattMoTeam/battmo-aem-paper/releases/latest) as a
 **zip file**.
 
-**Download** `aem-paper-repro.zip`, which already includes BattMo and all of its dependencies (MRST, agmg,
+**Download** `aem-paper-repro.zip`, which already includes [BattMo](https://github.com/BattMoTeam/BattMo) and all of its dependencies (MRST, agmg,
 UPR). Download it and unzip it in the directory of your choice. All the necessary code  will be
 available from there. You can just proceed 
 
-If you prefer git, cloning the repository works too (`git clone --recursive https://github.com/BattMoTeam/battmo-aem-paper.git`).
+If you prefer [git](https://git-scm.com/), cloning the repository works too (`git clone --recursive https://github.com/BattMoTeam/battmo-aem-paper.git`).
 
-## Reproducing the figures
+## Reproducing the paper figures 
 
 From MATLAB, with the directory where you unzip your files as the current folder:
 
