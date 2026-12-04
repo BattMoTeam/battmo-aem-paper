@@ -33,35 +33,23 @@ regardless of later changes to BattMo.
 
 ## Requirements
 
-- MATLAB
-- Git
+- Standard MATLAB, without any extra packages
 
 ## Getting the code
 
-### Option A: download the zip
 
-The latest release is available on this repository's GitHub Releases page as
-a **zip file**, `aem-paper-repro.zip`, which already includes BattMo and all
-of its dependencies (MRST, agmg, UPR). Download it and unzip it in the
-directory of your choice — no git required.
+The latest release version of BattMo is available `here
+<https://github.com/BattMoTeam/battmo-aem-paper/releases/latest>`__ as a **zip file**.
 
-### Option B: clone with git
+**Download** `aem-paper-repro.zip`, which already includes BattMo and all of its dependencies (MRST, agmg,
+UPR). Download it and unzip it in the directory of your choice. All the necessary code  will be
+available from there. You can just proceed 
 
-```
-git clone --recursive <this-repo-url>
-```
-
-If you already cloned without `--recursive`:
-
-```
-git submodule update --init --recursive
-```
-
-This also pulls BattMo's own dependencies (MRST, agmg, UPR).
+If you prefer git, cloning the repository works too (`git clone --recursive https://github.com/BattMoTeam/battmo-aem-paper.git`).
 
 ## Reproducing the figures
 
-From MATLAB, with the repo root as the current folder:
+From MATLAB, with the directory where you unzip your files as the current folder:
 
 ```matlab
 reproduce
