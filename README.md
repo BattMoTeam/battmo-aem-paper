@@ -38,8 +38,8 @@ regardless of later changes to BattMo.
 ## Getting the code
 
 
-The latest release version of BattMo is available `here
-<https://github.com/BattMoTeam/battmo-aem-paper/releases/latest>`__ as a **zip file**.
+The latest release version of BattMo is available
+[here](https://github.com/BattMoTeam/battmo-aem-paper/releases/latest) as a **zip file**.
 
 **Download** `aem-paper-repro.zip`, which already includes BattMo and all of its dependencies (MRST, agmg,
 UPR). Download it and unzip it in the directory of your choice. All the necessary code  will be
