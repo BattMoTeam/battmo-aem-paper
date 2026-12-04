@@ -24,38 +24,19 @@ run(fullfile(repoRoot, 'BattMo', 'startupBattMo.m'));
 
 addpath(genpath(fullfile(repoRoot, 'src')));
 
-%% Point the paper scripts at this repo
+%% Run the simulation
 %
-% PAPER_DIR is where the simulation states, generated parameter tables, and
-% comparison figures land; PAPER_BATTMO_RESULTS_DIR is where the BattMo CSV
-% exports land; PAPER_COMSOL_RESULTS_DIR is the COMSOL reference data shipped
-% with this repo.
+% Produces the polarization curve and the plots of the internal state variable in the paper
+%
+
+run(fullfile(repoRoot, 'src', 'runSimulation.m'));
+
+%% Export to CSVs 
 
 outputdir = fullfile(repoRoot, 'output');
 if ~exist(outputdir, 'dir')
     mkdir(outputdir);
 end
-
-setenv('PAPER_DIR', outputdir);
-setenv('PAPER_BATTMO_RESULTS_DIR', fullfile(outputdir, 'BattMo_results'));
-setenv('PAPER_COMSOL_RESULTS_DIR', fullfile(repoRoot, 'data', 'comsol_reference'));
-
-if ~exist(getenv('PAPER_BATTMO_RESULTS_DIR'), 'dir')
-    mkdir(getenv('PAPER_BATTMO_RESULTS_DIR'));
-end
-
-%% Run the simulation
-%
-% Produces the polarization curve and pH-distribution figures, saves the
-% states to PAPER_DIR/states, and writes the parameter tables to PAPER_DIR.
-
-run(fullfile(repoRoot, 'src', 'runSimulation.m'));
-
-%% Export the comparison CSVs and regenerate the comparison figures
-%
-% Loads the most recently saved simulation output, writes the BattMo CSVs to
-% PAPER_BATTMO_RESULTS_DIR, and plots each field against the COMSOL reference
-% data, saving the figures to PAPER_DIR/figs_comparison.
 
 run(fullfile(repoRoot, 'src', 'plotting', 'runSaveScripts.m'));
 

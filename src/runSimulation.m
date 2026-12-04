@@ -71,7 +71,7 @@ states = simsetup.run();
 
 fprintf('Final potential value %g:\n', states{end}.(oer).(ptl).E)
 
-%% Visualize the results
+%% Complete the results
 %
 % The results contain only the primary variables of the system (the unknwons that descrive the state of the system). We
 % use the method :code:`addVariables` to add all the intermediate quantities that are computed to solve the equations
@@ -114,84 +114,12 @@ extraparams = struct('OperatingConditions', struct('inletPressure'     , 1*atm  
 
 exportParameters(simsetup, paperdir, 'extraParams', extraparams);
 
-%%
-% We extract the time, voltage and current values for each time step
-
-time = cellfun(@(state) state.time, states);
-E    = cellfun(@(state) state.(oer).(ptl).E, states);
-I    = cellfun(@(state) state.(oer).(ctl).I, states);
-
-%%
-% We plot the results for the voltage and current
-
-set(0, 'defaultlinelinewidth', 3)
-set(0, 'defaultaxesfontsize', 15)
-
-figure
-subplot(2, 1, 1)
-plot(time/hour, E)
-xlabel('time [hour]');
-ylabel('voltage');
-title('Polarisation curve');
-
-subplot(2, 1, 2)
-plot(time/hour, -I/(1/(centi*meter)^2));
-xlabel('time [hour]');
-ylabel('Current [A/cm^2]');
-title('Input current')
-
-
-%% pH distribution plot
+%% Visualize the results
 %
-% We consider the three domains and plot the pH in each of those. We setup the helper structures to iterate over each
-% domain for the plot.
+% We plot the voltage and the profiles of the main quantities of the simulation. The plots correspond to the
+% comparison figures of the paper, see :code:`CsvPlotScripts`.
 
-models = {model.(oer).(ptl), ...
-          model.(her).(ptl), ...
-          model.(inm)};
-
-fields = {{'OxygenEvolutionElectrode', 'PorousTransportLayer', 'concentrations', 2}  , ...
-          {'HydrogenEvolutionElectrode', 'PorousTransportLayer', 'concentrations', 2}, ...
-          {'IonomerMembrane', 'cOH'}};
-
-h = figure();
-set(h, 'position', [10, 10, 800, 450]);
-hold on
-
-ntime = numel(time);
-times = linspace(1, ntime, 10);
-cmap  = cmocean('deep', 10);
-
-for ifield = 1 : numel(fields)
-
-    fd       = fields{ifield};
-    submodel = models{ifield};
-
-    x    = submodel.grid.cells.centroids;
-
-    for itimes = 1 : numel(times);
-
-        itime = floor(times(itimes));
-        % The method :code:`getProp` is used to recover the value from the state structure
-        val   = model.getProp(states{itime}, fd);
-        pH    = 14 + log10(val/(mol/litre));
-
-        % plot of pH for the current submodel.
-        plot(x/(milli*meter), pH, 'color', cmap(itimes, :));
-
-    end
-
-end
-
-xlabel('x  /  mm');
-ylabel('pH');
-title('pH distribution in electrolyser')
-
-colormap(cmap)
-hColorbar = colorbar;
-caxis([0 3]);
-hTitle = get(hColorbar, 'Title');
-set(hTitle, 'string', 'J (A/cm^2)');
+plotResults(model, states);
 
 %{
 Copyright 2021-2024 SINTEF Industry, Sustainable Energy Technology
